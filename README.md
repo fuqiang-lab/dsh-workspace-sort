@@ -1,4 +1,4 @@
-# dsh-workspace-sort
+# dsh-workspace-activity-sort
 
 A DeepSeek Harness Host plugin that keeps the sidebar's Workspace sections in
 activity order:
@@ -43,12 +43,12 @@ workspace.
 
 ## Configuration
 
-Row id `workspace-sort`, package `dsh-workspace-sort`:
+Row id `workspace-sort`, package `dsh-workspace-activity-sort`:
 
 ```yaml
 - insert:
     - id: workspace-sort
-      name: dsh-workspace-sort
+      name: dsh-workspace-activity-sort
       config:
         enabled: true
         debounceMs: 350
@@ -61,7 +61,14 @@ Row id `workspace-sort`, package `dsh-workspace-sort`:
 
 ## Install
 
-From this directory:
+Published on npm as [`dsh-workspace-activity-sort`](https://www.npmjs.com/package/dsh-workspace-activity-sort).
+Install the bundle by package name:
+
+```
+plugin_manager action=install_bundle target=dsh-workspace-activity-sort
+```
+
+From a source checkout, point `target` at the directory instead:
 
 ```
 plugin_manager action=install_bundle target=<absolute path to this directory>
@@ -87,5 +94,5 @@ The bundle declares the `workspace-sort` row through `dsh.bundle.patch`.
 ## Development
 
 ```
-node --test tests/
+npm test
 ```

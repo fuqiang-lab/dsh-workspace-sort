@@ -1,4 +1,4 @@
-# dsh-workspace-sort bundle layer.
+# dsh-workspace-activity-sort bundle layer.
 #
 # Inserts the workspace sorter into the running plugin tree. The sorter keeps
 # the durable Workspace display order equal to:
@@ -14,7 +14,7 @@
 # quiet period between an activity change and the reorder pass.
 - insert:
     - id: workspace-sort
-      name: dsh-workspace-sort
+      name: dsh-workspace-activity-sort
       config:
         enabled: true
         debounceMs: 350

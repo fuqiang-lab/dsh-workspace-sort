@@ -1,8 +1,9 @@
 {
-  "name": "dsh-workspace-sort",
+  "name": "dsh-workspace-activity-sort",
   "version": "0.1.0",
-  "description": "Sorts DeepSeek Harness sidebar workspaces by their latest session activity, pinning workspaces that contain a running session to the top (alphabetically by workspace name) without reordering the sessions inside them.",
+  "description": "DeepSeek Harness (DSH) bundle: orders sidebar Workspace sections by Session activity, pins Workspaces with a running Session to the top by name, and never reorders the Sessions inside them.",
   "license": "MIT",
+  "author": "fqiang",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -20,7 +21,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "node --test tests/"
+    "test": "node --test \"tests/*.test.mjs\""
   },
   "dsh": {
     "bundle": {
@@ -30,11 +31,25 @@
   "engines": {
     "node": "^22.19.0 || >=24.0.0"
   },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fuqiang-lab/dsh-workspace-sort.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fuqiang-lab/dsh-workspace-sort/issues"
+  },
+  "homepage": "https://github.com/fuqiang-lab/dsh-workspace-sort#readme",
   "keywords": [
     "deepseek-harness",
     "dsh",
+    "dsh-plugin",
     "cordis",
     "plugin",
+    "bundle",
     "workspace",
     "sidebar",
     "sort"
