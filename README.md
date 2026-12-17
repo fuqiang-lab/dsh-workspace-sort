@@ -1,49 +1,63 @@
-# dsh-workspace-activity-sort
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%" alt="Workspace Activity Sort — a host-only DeepSeek Harness plugin. An illustrative sidebar lists running workspaces Atlas and Beacon first in title order, then Chorus and Delta by newest activity. Sessions inside a workspace never move.">
+</p>
 
-A DeepSeek Harness Host plugin that keeps the sidebar's Workspace sections in
-activity order:
+<p align="center">
+  <a href="https://www.npmjs.com/package/dsh-workspace-activity-sort"><img src="https://img.shields.io/npm/v/dsh-workspace-activity-sort?style=flat-square&amp;labelColor=0B1326&amp;color=245FD1" alt="npm version"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-245FD1?style=flat-square&amp;labelColor=0B1326" alt="MIT license"></a>
+  <a href="https://github.com/deepseek-ai/deepseek-harness"><img src="https://img.shields.io/badge/DeepSeek%20Harness-host%20plugin-0A7F5E?style=flat-square&amp;labelColor=0B1326" alt="DeepSeek Harness host plugin"></a>
+</p>
 
-1. **Workspaces with a running Session come first**, sorted alphabetically by
-   workspace name.
-2. **Every other workspace follows by its most recent Session activity**,
-   newest first; equal activity falls back to workspace name.
-3. **Sessions themselves are never reordered.** The sorter only moves whole
-   Workspace sections, so a busy Session lifts the workspace that contains it,
-   not the Session row.
+**Workspace Activity Sort** is a host-only [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) plugin that keeps the workspaces you're using at the top of the sidebar. Running workspaces come first, sorted by title; the rest follow by newest session activity. Only whole workspace sections move — sessions inside a workspace keep their order.
+
+## Ordering rules
+
+| Group | Which workspaces | Sort key |
+| --- | --- | --- |
+| **Running** | Has at least one running, visible session | Workspace title, A → Z |
+| **Recent** | Every other workspace | Its newest qualifying session activity, newest first |
+
+Ties are resolved by workspace title (case-insensitive, numeric-aware), then by a stable workspace ID. Workspaces with no qualifying sessions fall to the end of the recent group, by title.
+
+Only visible conversation activity counts. Archived sessions, blank drafts, and sessions with `origin: 'subagent'` are ignored for both recency and the running flag. Only registered workspaces take part; the **Ungrouped** bucket is never reordered.
+
+**Running** means an agent turn is in progress, including when it is waiting for approval or an answer. A finished-but-unread session does not count. **Activity time** is the host session-list timestamp: the latest user-authored durable message (or the session's creation time), matching the sidebar's own **Last updated** ordering.
+
+### Durable by design
+
+Sorting rewrites the host's durable registry order, so the result persists across restarts. Disabling the plugin stops future passes but leaves the last computed order in place. A manual workspace drag is not a lasting override: workspace edits schedule another pass, and the sorter reapplies its computed order.
 
 ## How it works
 
-The sidebar renders Workspace sections in the durable Workspace registry
-order (`ctx.workspaceRegistry.list()`, which the client follows through the
-Workspace Controller stream). There is no separate client-side Workspace sort
-hook, so this plugin expresses the result by rewriting that durable order
-through `ctx.workspaceRegistry.insertBefore` — one whole-workspace move at a
-time. A Session's position inside its workspace is independent of this and is
-never touched.
+<p align="center">
+  <img src="./assets/readme/how-it-works.svg" width="100%" alt="Host-side flow: read workspace order and session metadata, compute the desired order, then apply only the needed whole-workspace moves with insertBefore. The existing registry stream updates the sidebar; session rows inside a workspace never move.">
+</p>
 
-Data sources:
+The sidebar follows the host's durable workspace order. There is no separate client-side workspace sort hook, so the plugin runs entirely on the host and expresses the order through `ctx.workspaceRegistry.insertBefore` — one whole-workspace move at a time. It never reads session order for its decision and never writes a session row.
 
-| Input | Source |
-| --- | --- |
-| Workspace rows, titles, Session membership, registry order | `ctx.workspaceRegistry` |
-| Archived Sessions (excluded from activity) | `ctx.workspaceRegistry.archivedSessionIds` |
-| Session last-activity time and running flag | `ctx.sessionController.list()` baseline, then the `api-session/activity`, `api-session/status`, `api-session/added`, `api-session/removed` events |
-| Workspace creation/deletion/rename/manual reorder | the `domain/changed` event, filtered to the `workspace` domain |
+- **Workspace data:** rows, titles, session membership, registry order, and archived session IDs from `ctx.workspaceRegistry`.
+- **Session data:** a baseline from `ctx.sessionController.list()`, then `api-session/activity`, `api-session/status`, `api-session/added`, and `api-session/removed` events.
+- **Workspace edits:** `domain/changed` events in the `workspace` domain.
 
-Recomputations are debounced. A pass reads the committed order, computes the
-desired order, and applies only the moves needed; when the order already
-matches, nothing is written. A startup Session baseline is required before the
-first pass, and it is retried a few times if the Session controller is
-temporarily unavailable — the plugin stays passive rather than guessing an
-order from incomplete data.
+Passes are debounced. Each pass reads the committed order, computes the desired order, and applies only the moves still needed; if the order already matches, nothing is written. The first pass waits for a successful session-list baseline. If the Session controller is temporarily unavailable, the plugin retries a few times with backoff and stays passive rather than guessing from incomplete data.
 
-Blank draft Sessions and `origin: 'subagent'` Sessions are ignored for both
-activity and the running flag: the sidebar hides them, so they do not date a
-workspace.
+## Install
+
+Published on npm as [`dsh-workspace-activity-sort`](https://www.npmjs.com/package/dsh-workspace-activity-sort). In DSH, install the bundle by package name:
+
+```
+plugin_manager action=install_bundle target=dsh-workspace-activity-sort
+```
+
+From a source checkout, point `target` at the absolute path to the directory instead:
+
+```
+plugin_manager action=install_bundle target=<absolute path to this directory>
+```
+
+The bundle declares the `workspace-sort` row through `dsh.bundle.patch`.
 
 ## Configuration
-
-Row id `workspace-sort`, package `dsh-workspace-activity-sort`:
 
 ```yaml
 - insert:
@@ -54,45 +68,21 @@ Row id `workspace-sort`, package `dsh-workspace-activity-sort`:
         debounceMs: 350
 ```
 
-| Field | Default | Meaning |
+| Field | Default | Effect |
 | --- | --- | --- |
-| `enabled` | `true` | `false` keeps the plugin loaded but stops all reordering. |
-| `debounceMs` | `350` | Quiet period after an activity change before a reorder pass. |
-
-## Install
-
-Published on npm as [`dsh-workspace-activity-sort`](https://www.npmjs.com/package/dsh-workspace-activity-sort).
-Install the bundle by package name:
-
-```
-plugin_manager action=install_bundle target=dsh-workspace-activity-sort
-```
-
-From a source checkout, point `target` at the directory instead:
-
-```
-plugin_manager action=install_bundle target=<absolute path to this directory>
-```
-
-The bundle declares the `workspace-sort` row through `dsh.bundle.patch`.
-
-## Known limitations
-
-- **The sorted order is durable.** Because the Web client's Workspace order is
-  the Host registry order, sorting rewrites it. A manual Workspace drag stays
-  until the next activity change re-sorts the list; disabling the plugin leaves
-  the last computed order in place.
-- **"Active" means a running Agent turn.** Waiting-for-approval and
-  waiting-for-answer states are part of a running turn, so they count.
-  Client-only notions such as "finished but not yet viewed" do not.
-- **Activity time is the Host session-list activity time**: the latest
-  user-authored durable message (and the session creation time), matching the
-  sidebar's own "Last updated" ordering.
-- The plugin does not reorder the "Ungrouped" bucket: only registered
-  Workspaces take part.
+| `enabled` | `true` | `false` keeps the bundle loaded but stops all reordering. |
+| `debounceMs` | `350` | Quiet period, in milliseconds, after an activity change before a reorder pass. |
 
 ## Development
 
-```
+Requires Node.js `^22.19.0 || >=24.0.0`. Run the test suite with:
+
+```bash
 npm test
 ```
+
+The suite covers running priority and title order, recency, tie-breakers, archived/blank/subagent exclusions, and stable ID ties. The pure ordering rules live in `lib/sort.mjs`; host integration lives in `lib/index.js`.
+
+## License
+
+[MIT](./LICENSE) © dsh-workspace-sort contributors

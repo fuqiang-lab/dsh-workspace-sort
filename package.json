@@ -13,6 +13,7 @@
     "./package.json": "./package.json"
   },
   "files": [
+    "assets/readme",
     "lib",
     "locale",
     "icon.svg",

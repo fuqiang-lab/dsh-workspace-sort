@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-labelledby="hero-title hero-desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif">
+  <title id="hero-title">Workspace Activity Sort</title>
+  <desc id="hero-desc">A DeepSeek Harness host plugin that puts workspaces with a running session first, sorted by title, followed by other workspaces by newest session activity. Sessions inside each workspace never move. An illustrative sidebar lists Atlas and Beacon as running, then Chorus and Delta as recently active.</desc>
+
+  <defs>
+    <linearGradient id="hero-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0D162B"/>
+      <stop offset="1" stop-color="#080E1B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="480" rx="30" fill="url(#hero-bg)"/>
+
+  <!-- Project identity and value -->
+  <g id="identity">
+    <g transform="translate(56 40) scale(1.75)">
+      <rect x="1" y="1" width="22" height="22" rx="6" fill="#2F6FED"/>
+      <g fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 8.5h7.5"/>
+        <path d="M6 12h5"/>
+        <path d="M6 15.5h3.5"/>
+        <path d="M16.2 6.2v11.6"/>
+        <path d="M13.9 8.5l2.3-2.3 2.3 2.3"/>
+        <path d="M13.9 15.5l2.3 2.3 2.3-2.3"/>
+      </g>
+    </g>
+    <text x="118" y="69" font-size="18" font-weight="700" letter-spacing="1.4" fill="#98AFD2">DEEPSEEK HARNESS · HOST PLUGIN</text>
+
+    <text x="54" y="163" font-size="64" font-weight="800" letter-spacing="-1.2" fill="#F4F8FF">Workspace</text>
+    <text x="54" y="231" font-size="64" font-weight="800" letter-spacing="-1.2" fill="#F4F8FF">Activity Sort</text>
+
+    <text x="56" y="281" font-size="25" font-weight="500" fill="#D7E2F3">Put the workspaces you're using</text>
+    <text x="56" y="314" font-size="25" font-weight="500" fill="#D7E2F3">at the top of your sidebar.</text>
+
+    <line x1="56" y1="348" x2="610" y2="348" stroke="#243651" stroke-width="1.5"/>
+
+    <g id="rule-running">
+      <circle cx="67" cy="380" r="9" fill="#47E6B5" opacity="0.18"/>
+      <circle cx="67" cy="380" r="4.5" fill="#47E6B5"/>
+      <text x="88" y="387" font-size="20" font-weight="500" fill="#E7EFFB">Running workspaces first, sorted by title</text>
+    </g>
+    <g id="rule-recent">
+      <circle cx="67" cy="412" r="6.5" fill="none" stroke="#6D9CFF" stroke-width="2"/>
+      <circle cx="67" cy="412" r="2.5" fill="#6D9CFF"/>
+      <text x="88" y="419" font-size="20" font-weight="500" fill="#E7EFFB">Others next, by newest session activity</text>
+    </g>
+    <g id="rule-sessions">
+      <rect x="59" y="440" width="16" height="3" rx="1.5" fill="#90A7C7"/>
+      <rect x="59" y="447" width="12" height="3" rx="1.5" fill="#90A7C7"/>
+      <text x="88" y="451" font-size="20" font-weight="500" fill="#E7EFFB">Sessions inside never move</text>
+    </g>
+  </g>
+
+  <!-- Illustrative sidebar order -->
+  <g id="illustrative-sidebar">
+    <rect x="674" y="41" width="486" height="410" rx="27" fill="#030712" opacity="0.55"/>
+    <rect x="666" y="34" width="486" height="410" rx="26" fill="#111B2F" stroke="#2A3B5A" stroke-width="1.5"/>
+
+    <text x="692" y="78" font-size="18" font-weight="700" letter-spacing="1.5" fill="#9AB0CF">WORKSPACES</text>
+    <text x="1124" y="78" text-anchor="end" font-size="17" font-weight="600" letter-spacing="0.6" fill="#8299BC">ILLUSTRATIVE ORDER</text>
+    <line x1="690" y1="94" x2="1128" y2="94" stroke="#233552" stroke-width="1.5"/>
+
+    <text x="692" y="124" font-size="18" font-weight="700" letter-spacing="1.2" fill="#47E6B5">RUNNING</text>
+    <text x="1124" y="124" text-anchor="end" font-size="17" font-weight="600" letter-spacing="0.7" fill="#7B93B7">TITLE A → Z</text>
+
+    <g id="running-atlas">
+      <rect x="686" y="136" width="446" height="54" rx="14" fill="#172943" stroke="#2C486E" stroke-width="1.5"/>
+      <circle cx="714" cy="163" r="9" fill="#47E6B5" opacity="0.16"/>
+      <circle cx="714" cy="163" r="4.5" fill="#47E6B5"/>
+      <text x="738" y="171" font-size="23" font-weight="600" fill="#F4F8FF">Atlas</text>
+      <text x="1114" y="170" text-anchor="end" font-size="18" font-weight="600" fill="#47E6B5">running</text>
+    </g>
+
+    <g id="running-beacon">
+      <rect x="686" y="196" width="446" height="54" rx="14" fill="#172943" stroke="#2C486E" stroke-width="1.5"/>
+      <circle cx="714" cy="223" r="9" fill="#47E6B5" opacity="0.16"/>
+      <circle cx="714" cy="223" r="4.5" fill="#47E6B5"/>
+      <text x="738" y="231" font-size="23" font-weight="600" fill="#F4F8FF">Beacon</text>
+      <text x="1114" y="230" text-anchor="end" font-size="18" font-weight="600" fill="#47E6B5">running</text>
+    </g>
+
+    <text x="692" y="286" font-size="18" font-weight="700" letter-spacing="1.2" fill="#7FAEFF">RECENT</text>
+    <text x="1124" y="286" text-anchor="end" font-size="17" font-weight="600" letter-spacing="0.7" fill="#7B93B7">NEWEST FIRST</text>
+
+    <g id="recent-chorus">
+      <rect x="686" y="298" width="446" height="54" rx="14" fill="#0D1728" stroke="#1D2D48" stroke-width="1.5"/>
+      <circle cx="714" cy="325" r="5" fill="#638BD0"/>
+      <text x="738" y="333" font-size="23" font-weight="600" fill="#DCE7F7">Chorus</text>
+      <text x="1114" y="332" text-anchor="end" font-size="18" font-weight="500" fill="#94AAC9">2 min ago</text>
+    </g>
+
+    <g id="recent-delta">
+      <rect x="686" y="358" width="446" height="54" rx="14" fill="#0D1728" stroke="#1D2D48" stroke-width="1.5"/>
+      <circle cx="714" cy="385" r="5" fill="#638BD0"/>
+      <text x="738" y="393" font-size="23" font-weight="600" fill="#DCE7F7">Delta</text>
+      <text x="1114" y="392" text-anchor="end" font-size="18" font-weight="500" fill="#94AAC9">1 hr ago</text>
+    </g>
+  </g>
+</svg>
